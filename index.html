@@ -3,62 +3,390 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-    <title>The Biological Ceiling | Collaborative Host Session Tool</title>
+    <title>The Biological Ceiling | Collaborative Budget Tool</title>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box;}
-        body{background:#0A0F1A;font-family:system-ui, -apple-system, 'Segoe UI', sans-serif;color:#EFF3FC;padding:16px;min-height:100vh;display:flex;justify-content:center;align-items:center;}
-        .dashboard{max-width:1400px;width:100%;background:rgba(8,14,26,0.95);border-radius:1.8rem;padding:1.2rem 1.5rem;border:1px solid rgba(0,180,255,0.3);box-shadow:0 20px 40px rgba(0,0,0,0.5);}
-        .header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-bottom:1.2rem;border-bottom:2px solid #00A6C0;padding-bottom:0.6rem;}
-        h1{font-size:1.5rem;background:linear-gradient(135deg,#FFF,#60EFFF);-webkit-background-clip:text;background-clip:text;color:transparent;}
-        .total-badge{background:#07121F;padding:0.3rem 1rem;border-radius:40px;border-left:3px solid #2AD4FF;}
-        .total-sum{font-size:1.5rem;font-weight:700;font-family:monospace;color:#2AD4FF;}
-        .role-badge{display:inline-block;background:#1A3A4F;padding:0.2rem 0.8rem;border-radius:30px;font-size:0.7rem;margin-left:10px;}
-        .sliders-grid{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0;}
-        .card{flex:1;min-width:180px;background:#0C1322;border-radius:1.2rem;padding:1rem;border:1px solid #1E2A3A;}
-        .card h3{font-size:1rem;margin-bottom:0.2rem;}
-        .sub{font-size:0.7rem;color:#7E8FAA;margin-bottom:0.8rem;border-left:2px solid #2AD4FF;padding-left:8px;}
-        .amount-row{display:flex;justify-content:space-between;margin:10px 0 5px;}
-        .dollar{font-size:1.3rem;font-weight:700;font-family:monospace;}
-        .percent{font-size:0.8rem;background:#16212E;padding:0.2rem 0.6rem;border-radius:20px;}
-        input[type="range"]{width:100%;height:6px;-webkit-appearance:none;background:#1E2A3C;border-radius:10px;margin:10px 0;}
-        input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:#2AD4FF;border-radius:50%;cursor:pointer;border:2px solid white;}
-        .insight-area{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0;}
-        .viz-card{flex:1;background:#0A1020;border-radius:1.2rem;padding:0.8rem;text-align:center;}
-        canvas{max-width:140px;width:100%;background:#07101c;border-radius:50%;}
-        .legend{display:flex;justify-content:center;gap:8px;font-size:0.65rem;margin-top:8px;flex-wrap:wrap;}
-        .impact-card{flex:1.5;background:#0C1322;border-radius:1.2rem;padding:0.8rem;border-left:3px solid #2AD4FF;}
-        .micro-bar{margin:6px 0;height:6px;background:#1F2A3A;border-radius:4px;overflow:hidden;}
-        .micro-fill{height:6px;background:#2AD4FF;}
-        .impact-text{font-size:0.75rem;line-height:1.4;}
-        .impact-item{margin-bottom:10px;}
-        .justify-area{background:#0A1020;border-radius:1.2rem;padding:0.8rem;margin:0.5rem 0;}
-        .justify-header{display:flex;justify-content:space-between;margin-bottom:8px;}
-        textarea{width:100%;background:#03070F;border:1px solid #2C3E50;border-radius:1rem;padding:8px 12px;color:#EEF5FF;font-family:inherit;font-size:0.75rem;resize:vertical;}
-        .voice-btn{background:#16212E;border:1px solid #2AD4FF;color:#B3E4FF;padding:4px 16px;border-radius:60px;font-size:0.7rem;cursor:pointer;}
-        .session-host-panel{background:#071222;border-radius:1.2rem;margin-top:1rem;padding:0.8rem 1rem;border:1px solid #00A0C0;}
-        .session-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;}
-        .session-btn{background:#1B2A3F;border:none;color:white;padding:5px 12px;border-radius:30px;font-size:0.7rem;cursor:pointer;}
-        .session-btn.primary{background:#0077b6;}
-        .session-btn.success{background:#1f6d49;}
-        .session-btn.danger{background:#8b3c3c;}
-        .session-btn.warning{background:#a05e15;}
-        .lock-area{background:#0b1425;border-radius:1rem;padding:8px 12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border:1px solid #2e4a6a;}
-        .lock-badge{font-size:0.7rem;background:#1e3a4a;padding:3px 12px;border-radius:30px;}
-        .locked-badge{background:#2c6e2c;color:#ccffcc;}
-        .unlocked-badge{background:#5a2a2a;color:#ffb3b3;}
-        .sessions-list{background:#0A1120;border-radius:1rem;padding:8px;margin:8px 0;max-height:220px;overflow-y:auto;}
-        .session-item{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid #1F2F44;font-size:0.7rem;gap:8px;flex-wrap:wrap;}
-        .session-details{flex:2;min-width:150px;}
-        .session-status{font-size:0.65rem;padding:2px 8px;border-radius:20px;background:#1e2a3a;}
-        .session-status.locked{background:#1f5420;color:#aaffaa;}
-        .avg-stats{display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:8px;background:#0A1120;padding:8px;border-radius:1rem;font-size:0.7rem;}
-        .avg-item{flex:1;}
-        .small-note{font-size:0.6rem;color:#6F8FAC;margin-top:6px;text-align:right;}
-        hr{margin:6px 0;border-color:#1F2F44;}
-        button{cursor:pointer;}
-        .host-badge{background:#006699;padding:2px 8px;border-radius:30px;font-size:0.6rem;margin-left:10px;}
-        .participant-badge{background:#3a5a7a;}
-        @media (max-width:700px){.dashboard{padding:0.8rem;}.dollar{font-size:1rem;}}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0A0F1A;
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            color: #EFF3FC;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(8, 14, 26, 0.95);
+            border-radius: 1.8rem;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid rgba(0, 180, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid #00A6C0;
+            padding-bottom: 0.6rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #FFF, #60EFFF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .total-badge {
+            background: #07121F;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            border-left: 3px solid #2AD4FF;
+        }
+
+        .total-sum {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: monospace;
+            color: #2AD4FF;
+        }
+
+        .role-badge {
+            display: inline-block;
+            background: #1A3A4F;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            margin-left: 10px;
+        }
+
+        .sliders-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 180px;
+            background: #0C1322;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border: 1px solid #1E2A3A;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .sub {
+            font-size: 0.7rem;
+            color: #7E8FAA;
+            margin-bottom: 0.8rem;
+            border-left: 2px solid #2AD4FF;
+            padding-left: 8px;
+        }
+
+        .amount-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0 5px;
+        }
+
+        .dollar {
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: monospace;
+        }
+
+        .percent {
+            font-size: 0.8rem;
+            background: #16212E;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            background: #1E2A3C;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #2AD4FF;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+
+        input:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .insight-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .viz-card {
+            flex: 1;
+            background: #0A1020;
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+            text-align: center;
+        }
+
+        canvas {
+            max-width: 140px;
+            width: 100%;
+            background: #07101c;
+            border-radius: 50%;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.65rem;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .impact-card {
+            flex: 1.5;
+            background: #0C1322;
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+            border-left: 3px solid #2AD4FF;
+        }
+
+        .micro-bar {
+            margin: 6px 0;
+            height: 6px;
+            background: #1F2A3A;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .micro-fill {
+            height: 6px;
+            background: #2AD4FF;
+        }
+
+        .impact-text {
+            font-size: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .impact-item {
+            margin-bottom: 10px;
+        }
+
+        .justify-area {
+            background: #0A1020;
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+        }
+
+        .justify-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            background: #03070F;
+            border: 1px solid #2C3E50;
+            border-radius: 1rem;
+            padding: 8px 12px;
+            color: #EEF5FF;
+            font-family: inherit;
+            font-size: 0.75rem;
+            resize: vertical;
+        }
+
+        textarea:disabled {
+            opacity: 0.6;
+        }
+
+        .voice-btn {
+            background: #16212E;
+            border: 1px solid #2AD4FF;
+            color: #B3E4FF;
+            padding: 4px 16px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+
+        .voice-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .session-host-panel {
+            background: #071222;
+            border-radius: 1.2rem;
+            margin-top: 1rem;
+            padding: 0.8rem 1rem;
+            border: 1px solid #00A0C0;
+        }
+
+        .session-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 8px 0;
+        }
+
+        .session-btn {
+            background: #1B2A3F;
+            border: none;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+
+        .session-btn.primary {
+            background: #0077b6;
+        }
+
+        .session-btn.success {
+            background: #1f6d49;
+        }
+
+        .session-btn.danger {
+            background: #8b3c3c;
+        }
+
+        .lock-area {
+            background: #0b1425;
+            border-radius: 1rem;
+            padding: 8px 12px;
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border: 1px solid #2e4a6a;
+        }
+
+        .lock-badge {
+            font-size: 0.7rem;
+            background: #1e3a4a;
+            padding: 3px 12px;
+            border-radius: 30px;
+        }
+
+        .locked-badge {
+            background: #2c6e2c;
+            color: #ccffcc;
+        }
+
+        .unlocked-badge {
+            background: #5a2a2a;
+            color: #ffb3b3;
+        }
+
+        .sessions-list {
+            background: #0A1120;
+            border-radius: 1rem;
+            padding: 8px;
+            margin: 8px 0;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        .session-item {
+            background: #0f1828;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-left: 3px solid #2AD4FF;
+        }
+
+        .vote-detail {
+            font-size: 0.7rem;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px solid #1F2F44;
+            color: #9bb5d4;
+        }
+
+        .avg-stats {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-top: 8px;
+            background: #0A1120;
+            padding: 8px;
+            border-radius: 1rem;
+            font-size: 0.7rem;
+        }
+
+        .avg-item {
+            flex: 1;
+        }
+
+        .small-note {
+            font-size: 0.6rem;
+            color: #6F8FAC;
+            margin-top: 6px;
+            text-align: right;
+        }
+
+        hr {
+            margin: 6px 0;
+            border-color: #1F2F44;
+        }
+
+        button {
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        @media (max-width: 700px) {
+            .dashboard {
+                padding: 0.8rem;
+            }
+
+            .dollar {
+                font-size: 1rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -66,417 +394,501 @@
     <div class="header">
         <div>
             <h1>🧬 THE BIOLOGICAL CEILING</h1>
-            <p style="font-size:0.7rem;">Collaborative Budget Forum · <span id="roleDisplay">Host Mode</span></p>
+            <p style="font-size:0.7rem;">Collaborative Budget Tool · <span id="roleDisplay">Participant View</span></p>
         </div>
-        <div class="total-badge"><div class="total-sum">$10,000,000</div><div style="font-size:0.65rem;">fixed budget</div></div>
+        <div class="total-badge">
+            <div class="total-sum">$10,000,000</div>
+            <div style="font-size:0.65rem;">fixed budget</div>
+        </div>
     </div>
 
-    <!-- Participant Controls (adjust sliders + lock decision) -->
+    <!-- Budget sliders -->
     <div class="sliders-grid">
-        <div class="card"><h3>🧬 ELT Research</h3><div class="sub">Epigenetic Longevity Targets / Cellular Aging</div><div class="amount-row"><span class="dollar" id="eltDollar">$0</span><span class="percent" id="eltPercent">0%</span></div><input type="range" id="eltSlider" min="0" max="100" step="1" value="33" :disabled="isLockedMode"></div>
-        <div class="card"><h3>🖨️ 3D Bio-Printing</h3><div class="sub">Printing living tissue & organ scaffolds</div><div class="amount-row"><span class="dollar" id="bioDollar">$0</span><span class="percent" id="bioPercent">0%</span></div><input type="range" id="bioSlider" min="0" max="100" step="1" value="33"></div>
-        <div class="card"><h3>💊 Existing Medicine</h3><div class="sub">Antibiotics, ER treatments, current care</div><div class="amount-row"><span class="dollar" id="existDollar">$0</span><span class="percent" id="existPercent">0%</span></div><input type="range" id="existSlider" min="0" max="100" step="1" value="34"></div>
+        <div class="card">
+            <h3>🧬 ELT Research</h3>
+            <div class="sub">Epigenetic Longevity / Cellular Aging</div>
+            <div class="amount-row"><span class="dollar" id="eltDollar">$0</span><span class="percent" id="eltPercent">0%</span></div>
+            <input type="range" id="eltSlider" min="0" max="100" step="1" value="33">
+        </div>
+        <div class="card">
+            <h3>🖨️ 3D Bio-Printing</h3>
+            <div class="sub">Living tissue & organ scaffolds</div>
+            <div class="amount-row"><span class="dollar" id="bioDollar">$0</span><span class="percent" id="bioPercent">0%</span></div>
+            <input type="range" id="bioSlider" min="0" max="100" step="1" value="33">
+        </div>
+        <div class="card">
+            <h3>💊 Existing Medicine</h3>
+            <div class="sub">Antibiotics, ER, current care</div>
+            <div class="amount-row"><span class="dollar" id="existDollar">$0</span><span class="percent" id="existPercent">0%</span></div>
+            <input type="range" id="existSlider" min="0" max="100" step="1" value="34">
+        </div>
     </div>
 
-    <!-- Lock decision panel (for participants) -->
-    <div class="lock-area" id="lockArea">
-        <div><strong>🔒 Lock Your Decision</strong> <span id="lockStatusText" class="lock-badge unlocked-badge">⚪ Not locked</span></div>
-        <div><span id="lockInfoMessage" style="font-size:0.7rem;">Adjust sliders, add reasoning, then lock — host will see final vote.</span></div>
-        <button id="lockDecisionBtn" class="session-btn success">🔒 Lock My Vote (submit final)</button>
-        <button id="unlockDecisionBtn" class="session-btn warning" style="display:none;">✏️ Unlock & Revise</button>
+    <!-- Lock Decision Panel -->
+    <div class="lock-area">
+        <div><strong>🔒 Your Vote Status</strong> <span id="lockStatusText" class="lock-badge unlocked-badge">⚡ Not locked</span></div>
+        <div style="font-size:0.7rem;">Adjust sliders → add reasoning → lock your decision. Host sees all locked votes.</div>
+        <div>
+            <button id="lockDecisionBtn" class="session-btn success">🔒 Lock My Vote</button>
+            <button id="unlockDecisionBtn" class="session-btn danger" style="display:none;">✏️ Unlock & Revise</button>
+        </div>
     </div>
 
+    <!-- Charts & Impact -->
     <div class="insight-area">
-        <div class="viz-card"><div><strong>💰 Budget Split</strong></div><canvas id="budgetPie" width="160" height="160"></canvas><div class="legend" id="legendDiv"></div></div>
-        <div class="impact-card"><strong>📊 What Your Funding Does</strong><div id="impactContent" class="impact-text"></div></div>
+        <div class="viz-card">
+            <div><strong>💰 Budget Split</strong></div>
+            <canvas id="budgetPie" width="160" height="160"></canvas>
+            <div class="legend" id="legendDiv"></div>
+        </div>
+        <div class="impact-card">
+            <strong>📊 Impact Analysis</strong>
+            <div id="impactContent" class="impact-text"></div>
+        </div>
     </div>
 
+    <!-- Reasoning -->
     <div class="justify-area">
-        <div class="justify-header"><strong>🎙️ Your Reasoning (max 100 words)</strong><span><span id="wordCount">0</span>/100</span></div>
-        <textarea id="justificationInput" rows="2" placeholder="Speak or type why you chose this budget... (will be locked with your vote)"></textarea>
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;"><button id="voiceBtn" class="voice-btn">🎤 Voice Input</button><span id="voiceStatus" class="status-voice">⚡ ready</span></div>
+        <div class="justify-header"><strong>🎙️ Your Reasoning</strong><span><span id="wordCount">0</span>/100 words</span></div>
+        <textarea id="justificationInput" rows="2" placeholder="Explain your budget choice... (will be saved with your vote)"></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+            <button id="voiceBtn" class="voice-btn">🎤 Voice Input</button>
+            <span id="voiceStatus">⚡ ready</span>
+        </div>
     </div>
 
-    <!-- Host Control Panel: Session management + viewing all locked decisions -->
+    <!-- Host Panel -->
     <div class="session-host-panel">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-            <strong>🎭 Host Dashboard — Manage Session & View Locked Votes</strong>
+            <strong>🎭 Host Dashboard</strong>
             <div class="session-buttons">
-                <button id="createHostSessionBtn" class="session-btn primary">➕ New Host Session</button>
-                <button id="resetCurrentSessionBtn" class="session-btn warning">🔄 Reset Session (clear all votes)</button>
-                <button id="exportDataBtn" class="session-btn">📎 Export Votes</button>
+                <button id="newSessionBtn" class="session-btn primary">📁 New Session</button>
+                <button id="clearSessionBtn" class="session-btn danger">🗑 Clear All Votes</button>
             </div>
         </div>
-        <div style="font-size:0.7rem; background:#06121c; padding:6px; border-radius:12px; margin:6px 0;">
-            🧠 Active Session: <strong id="activeSessionName">General Forum</strong> · <span id="voteCountSpan">0 participants</span> locked their decisions
-        </div>
-        <div class="sessions-list" id="sessionsList">Loading session data...</div>
         
+        <div style="background:#0a1120; border-radius:12px; padding:8px; margin:8px 0;">
+            <div><strong>📌 Active Session:</strong> <span id="sessionName">Main Budget Forum</span> · <span id="voteCount">0</span> locked votes</div>
+        </div>
+
+        <div class="sessions-list" id="votesList">
+            <div style="color:#888; text-align:center; padding:12px;">Loading votes...</div>
+        </div>
+
         <hr>
-        <div><strong>📊 Aggregate View (Host only — average of all locked decisions in current session)</strong></div>
-        <div class="avg-stats" id="avgStats">
+        <div><strong>📊 Average of All Locked Votes (Host View)</strong></div>
+        <div class="avg-stats">
             <div class="avg-item">🧬 ELT Research: <strong id="avgElt">$0</strong> (<span id="avgEltPct">0%</span>)</div>
             <div class="avg-item">🖨️ 3D Bio-Printing: <strong id="avgBio">$0</strong> (<span id="avgBioPct">0%</span>)</div>
             <div class="avg-item">💊 Existing Medicine: <strong id="avgExist">$0</strong> (<span id="avgExistPct">0%</span>)</div>
-            <div class="avg-item">📋 Locked votes: <strong id="sessionCount">0</strong></div>
         </div>
-        <div class="small-note">💡 How it works: Host creates a session → Participants adjust sliders & reasoning → click "Lock My Vote" (irreversible per user) → Host sees all locked decisions with averages & details.</div>
+        <div class="small-note">✅ Participants adjust sliders → click "Lock My Vote" → Host sees all locked decisions with averages. Anyone can create new session to reset voting.</div>
     </div>
 </div>
 
 <script>
-(function(){
-    const TOTAL = 10000000;
-    // DOM elements
-    const eltSlide = document.getElementById('eltSlider'), bioSlide = document.getElementById('bioSlider'), existSlide = document.getElementById('existSlider');
-    const eltDollar = document.getElementById('eltDollar'), bioDollar = document.getElementById('bioDollar'), existDollar = document.getElementById('existDollar');
-    const eltPct = document.getElementById('eltPercent'), bioPct = document.getElementById('bioPercent'), existPct = document.getElementById('existPercent');
-    const canvas = document.getElementById('budgetPie'), ctx = canvas.getContext('2d');
-    const impactDiv = document.getElementById('impactContent');
-    const justifyTA = document.getElementById('justificationInput'), wordSpan = document.getElementById('wordCount');
-    const voiceBtn = document.getElementById('voiceBtn'), voiceStatus = document.getElementById('voiceStatus');
-    const sessionsDiv = document.getElementById('sessionsList');
-    const avgElt = document.getElementById('avgElt'), avgBio = document.getElementById('avgBio'), avgExist = document.getElementById('avgExist');
-    const avgEltPct = document.getElementById('avgEltPct'), avgBioPct = document.getElementById('avgBioPct'), avgExistPct = document.getElementById('avgExistPct');
-    const sessionCountSpan = document.getElementById('sessionCount');
-    const activeSessionNameSpan = document.getElementById('activeSessionName');
-    const voteCountSpan = document.getElementById('voteCountSpan');
-    const lockDecisionBtn = document.getElementById('lockDecisionBtn');
-    const unlockDecisionBtn = document.getElementById('unlockDecisionBtn');
-    const lockStatusTextSpan = document.getElementById('lockStatusText');
-    const lockInfoMsg = document.getElementById('lockInfoMessage');
-    
-    // State
-    let currentElt = 0.33, currentBio = 0.33, currentExist = 0.34;
-    let isLocked = false;        // local participant lock (cannot change sliders/reasoning)
-    let currentParticipantId = "p_" + Math.random().toString(36).substr(2, 8);   // unique participant per browser
-    
-    // Sessions data structure: multiple sessions, each containing array of locked votes
-    // Format: { id, name, createdAt, votes: [{ participantId, elt, bio, exist, justification, timestamp, lockedAt }] }
-    let sessions = [];
-    let activeSessionId = null;
-    
-    // Load from localStorage
-    function loadData(){
-        let stored = localStorage.getItem('bio_collab_sessions_v3');
-        if(stored){
-            try{ sessions = JSON.parse(stored); }catch(e){ sessions = []; }
+    (function() {
+        // CONSTANTS
+        const TOTAL_BUDGET = 10000000;
+        
+        // DOM Elements
+        const eltSlider = document.getElementById('eltSlider');
+        const bioSlider = document.getElementById('bioSlider');
+        const existSlider = document.getElementById('existSlider');
+        const eltDollar = document.getElementById('eltDollar');
+        const bioDollar = document.getElementById('bioDollar');
+        const existDollar = document.getElementById('existDollar');
+        const eltPercent = document.getElementById('eltPercent');
+        const bioPercent = document.getElementById('bioPercent');
+        const existPercent = document.getElementById('existPercent');
+        const canvas = document.getElementById('budgetPie');
+        const ctx = canvas.getContext('2d');
+        const impactDiv = document.getElementById('impactContent');
+        const justificationTA = document.getElementById('justificationInput');
+        const wordCountSpan = document.getElementById('wordCount');
+        const voiceBtn = document.getElementById('voiceBtn');
+        const voiceStatusSpan = document.getElementById('voiceStatus');
+        const lockBtn = document.getElementById('lockDecisionBtn');
+        const unlockBtn = document.getElementById('unlockDecisionBtn');
+        const lockStatusSpan = document.getElementById('lockStatusText');
+        const votesListDiv = document.getElementById('votesList');
+        const sessionNameSpan = document.getElementById('sessionName');
+        const voteCountSpan = document.getElementById('voteCount');
+        const avgEltSpan = document.getElementById('avgElt');
+        const avgBioSpan = document.getElementById('avgBio');
+        const avgExistSpan = document.getElementById('avgExist');
+        const avgEltPctSpan = document.getElementById('avgEltPct');
+        const avgBioPctSpan = document.getElementById('avgBioPct');
+        const avgExistPctSpan = document.getElementById('avgExistPct');
+        const newSessionBtn = document.getElementById('newSessionBtn');
+        const clearSessionBtn = document.getElementById('clearSessionBtn');
+        
+        // App State
+        let currentElt = 0.33;
+        let currentBio = 0.33;
+        let currentExist = 0.34;
+        let isLocked = false;
+        const participantId = 'user_' + Math.random().toString(36).substr(2, 8);
+        
+        // Data Structure: { sessionId, sessionName, votes: [] }
+        let sessions = [];
+        let activeSessionId = null;
+        
+        // --- Helper Functions ---
+        function saveToLocalStorage() {
+            localStorage.setItem('bio_collab_simple', JSON.stringify({ sessions, activeSessionId }));
         }
-        if(!sessions.length){
-            // create default session
-            sessions.push({ id: "sess_1", name: "🔬 Strategic Budget Forum", createdAt: Date.now(), votes: [] });
-            activeSessionId = "sess_1";
-        } else {
-            if(!activeSessionId && sessions.length) activeSessionId = sessions[0].id;
-            else if(activeSessionId && !sessions.find(s=>s.id===activeSessionId)) activeSessionId = sessions[0].id;
-        }
-        saveToLocal();
-        renderSessionsAndHostView();
-        checkIfParticipantAlreadyLocked();
-        updateLockUI();
-    }
-    
-    function saveToLocal(){
-        localStorage.setItem('bio_collab_sessions_v3', JSON.stringify(sessions));
-    }
-    
-    // Check if current participant already locked a vote in active session
-    function checkIfParticipantAlreadyLocked(){
-        if(!activeSessionId) return false;
-        const session = sessions.find(s=>s.id === activeSessionId);
-        if(session){
-            const existingVote = session.votes.find(v => v.participantId === currentParticipantId);
-            if(existingVote){
-                // restore locked data
-                isLocked = true;
-                currentElt = existingVote.elt;
-                currentBio = existingVote.bio;
-                currentExist = existingVote.exist;
-                justifyTA.value = existingVote.justification || "";
-                // update sliders and displays
-                eltSlide.value = currentElt * 100;
-                bioSlide.value = currentBio * 100;
-                existSlide.value = currentExist * 100;
-                updateFromSliders();
-                countWords();
-                return true;
+        
+        function loadFromLocalStorage() {
+            const stored = localStorage.getItem('bio_collab_simple');
+            if (stored) {
+                try {
+                    const data = JSON.parse(stored);
+                    sessions = data.sessions || [];
+                    activeSessionId = data.activeSessionId || null;
+                } catch(e) { console.warn("Parse error", e); }
+            }
+            // Initialize if empty
+            if (!sessions.length) {
+                sessions = [{
+                    sessionId: 'sess_1',
+                    sessionName: 'Main Budget Forum',
+                    createdAt: Date.now(),
+                    votes: []
+                }];
+                activeSessionId = 'sess_1';
+                saveToLocalStorage();
+            }
+            // Ensure active session exists
+            if (!sessions.find(s => s.sessionId === activeSessionId)) {
+                activeSessionId = sessions[0].sessionId;
+                saveToLocalStorage();
             }
         }
-        isLocked = false;
-        return false;
-    }
-    
-    // update UI based on lock state
-    function updateLockUI(){
-        const sliders = [eltSlide, bioSlide, existSlide];
-        const textarea = justifyTA;
-        if(isLocked){
-            sliders.forEach(s => s.disabled = true);
-            textarea.disabled = true;
-            lockDecisionBtn.style.display = "none";
-            unlockDecisionBtn.style.display = "inline-block";
-            lockStatusTextSpan.innerHTML = "🔒 LOCKED · Decision submitted to host";
-            lockStatusTextSpan.className = "lock-badge locked-badge";
-            lockInfoMsg.innerText = "Your vote is locked and visible to the host. Click 'Unlock' to revise (old vote removed from session).";
-        } else {
-            sliders.forEach(s => s.disabled = false);
-            textarea.disabled = false;
-            lockDecisionBtn.style.display = "inline-block";
-            unlockDecisionBtn.style.display = "none";
-            lockStatusTextSpan.innerHTML = "⚪ Not locked — ready to submit";
-            lockStatusTextSpan.className = "lock-badge unlocked-badge";
-            lockInfoMsg.innerText = "Adjust sliders and reasoning, then lock your final decision. Host will see your vote after locking.";
-        }
-        // also disable voice if locked
-        voiceBtn.disabled = isLocked;
-    }
-    
-    // Lock current participant decision (add to active session votes, replace if already exists)
-    function lockCurrentDecision(){
-        if(isLocked){
-            voiceStatus.innerText = "Already locked! Unlock first to change";
-            return;
-        }
-        if(!activeSessionId){
-            voiceStatus.innerText = "No active session. Host must create session first.";
-            return;
-        }
-        const sessionIndex = sessions.findIndex(s=>s.id === activeSessionId);
-        if(sessionIndex === -1){
-            voiceStatus.innerText = "Session not found";
-            return;
-        }
-        const justification = justifyTA.value.trim() || "(no reasoning provided)";
-        const newVote = {
-            participantId: currentParticipantId,
-            elt: currentElt,
-            bio: currentBio,
-            exist: currentExist,
-            justification: justification,
-            timestamp: Date.now(),
-            lockedAt: new Date().toISOString()
-        };
-        // remove previous vote from same participant if exists
-        const existingIndex = sessions[sessionIndex].votes.findIndex(v => v.participantId === currentParticipantId);
-        if(existingIndex !== -1){
-            sessions[sessionIndex].votes.splice(existingIndex, 1);
-        }
-        sessions[sessionIndex].votes.push(newVote);
-        saveToLocal();
-        isLocked = true;
-        updateLockUI();
-        renderSessionsAndHostView();
-        voiceStatus.innerText = "✅ Vote locked! Host can now view.";
-        setTimeout(()=>{ if(voiceStatus.innerText.includes("locked")) voiceStatus.innerText = "⚡ ready"; }, 1500);
-    }
-    
-    // Unlock (remove participant's vote from session, allow editing)
-    function unlockDecision(){
-        if(!isLocked) return;
-        if(!activeSessionId) return;
-        const sessionIndex = sessions.findIndex(s=>s.id === activeSessionId);
-        if(sessionIndex !== -1){
-            sessions[sessionIndex].votes = sessions[sessionIndex].votes.filter(v => v.participantId !== currentParticipantId);
-            saveToLocal();
-        }
-        isLocked = false;
-        updateLockUI();
-        renderSessionsAndHostView();
-        voiceStatus.innerText = "Vote unlocked, you can edit sliders.";
-        setTimeout(()=>{ if(voiceStatus.innerText.includes("unlocked")) voiceStatus.innerText = "⚡ ready"; }, 1000);
-    }
-    
-    // Host: create new session (clears active session for host but participants see separate? Actually participants vote only in active session. For simplicity: host creates new session and can switch)
-    function createNewHostSession(){
-        const newId = "sess_" + Date.now() + "_" + Math.floor(Math.random()*10000);
-        const newName = `📋 Session ${sessions.length+1} · ${new Date().toLocaleTimeString()}`;
-        sessions.push({ id: newId, name: newName, createdAt: Date.now(), votes: [] });
-        activeSessionId = newId;
-        saveToLocal();
-        // Reset local participant lock status (they now vote in new session)
-        // Remove any prior vote of this participant from any session? but fine.
-        isLocked = false;
-        // important: remove any previous vote of this participant from new session (none)
-        updateLockUI();
-        renderSessionsAndHostView();
-        // reset sliders to default (33/33/34) optionally
-        currentElt = 0.33; currentBio = 0.33; currentExist = 0.34;
-        eltSlide.value = 33; bioSlide.value = 33; existSlide.value = 34;
-        updateFromSliders();
-        justifyTA.value = "";
-        countWords();
-        voiceStatus.innerText = `New session "${newName}" created! Participants can lock votes.`;
-    }
-    
-    // reset current session (clear all votes)
-    function resetCurrentSession(){
-        if(!activeSessionId) return;
-        const session = sessions.find(s=>s.id===activeSessionId);
-        if(session){
-            if(confirm(`⚠️ WARNING: This will delete ALL locked votes from session "${session.name}". This action cannot be undone. Continue?`)){
-                session.votes = [];
-                saveToLocal();
-                // if current participant had a lock in this session, unlock them
-                const hadVote = session.votes.some(v=>v.participantId === currentParticipantId);
-                if(!hadVote && isLocked) {
-                    isLocked = false;
-                    updateLockUI();
-                }
-                renderSessionsAndHostView();
-                voiceStatus.innerText = "Session votes cleared.";
-            }
-        }
-    }
-    
-    // Switch active session (host view & participants will see aggregate of selected session)
-    function setActiveSession(sessionId){
-        if(sessions.find(s=>s.id === sessionId)){
-            activeSessionId = sessionId;
-            saveToLocal();
-            // Reset local lock state for participant in new session (check if they already voted)
-            checkIfParticipantAlreadyLocked();
-            updateLockUI();
-            renderSessionsAndHostView();
-            voiceStatus.innerText = `Switched to session: ${sessions.find(s=>s.id===sessionId).name}`;
-        }
-    }
-    
-    // render sessions list for host and show all locked votes
-    function renderSessionsAndHostView(){
-        if(!sessionsDiv) return;
-        if(!sessions.length){
-            sessionsDiv.innerHTML = '<div style="font-size:0.7rem;">No sessions. Host click "New Host Session".</div>';
-            return;
-        }
-        const activeSession = sessions.find(s=>s.id===activeSessionId);
-        if(activeSession){
-            activeSessionNameSpan.innerText = activeSession.name;
-            voteCountSpan.innerText = `${activeSession.votes.length}`;
-            const totalLocked = activeSession.votes.length;
-            sessionCountSpan.innerText = totalLocked;
+        
+        // Update sliders from state
+        function updateSlidersAndDisplay() {
+            eltSlider.value = Math.round(currentElt * 100);
+            bioSlider.value = Math.round(currentBio * 100);
+            existSlider.value = Math.round(currentExist * 100);
             
-            // compute averages of locked votes
-            let sumElt=0, sumBio=0, sumExist=0;
-            activeSession.votes.forEach(v=>{
+            const eltAmount = currentElt * TOTAL_BUDGET;
+            const bioAmount = currentBio * TOTAL_BUDGET;
+            const existAmount = currentExist * TOTAL_BUDGET;
+            
+            eltDollar.innerText = `$${Math.round(eltAmount).toLocaleString()}`;
+            bioDollar.innerText = `$${Math.round(bioAmount).toLocaleString()}`;
+            existDollar.innerText = `$${Math.round(existAmount).toLocaleString()}`;
+            eltPercent.innerText = `${(currentElt * 100).toFixed(1)}%`;
+            bioPercent.innerText = `${(currentBio * 100).toFixed(1)}%`;
+            existPercent.innerText = `${(currentExist * 100).toFixed(1)}%`;
+            
+            drawPie();
+            updateImpact();
+        }
+        
+        // Normalize sliders to 100%
+        function normalizeSliders(changedSlider) {
+            let e = parseFloat(eltSlider.value);
+            let b = parseFloat(bioSlider.value);
+            let x = parseFloat(existSlider.value);
+            let total = e + b + x;
+            if (Math.abs(total - 100) > 0.1) {
+                if (changedSlider === 'elt') {
+                    let rest = b + x;
+                    if (rest === 0) { b = 50; x = 50; }
+                    else { b = b * (100 - e) / rest; x = x * (100 - e) / rest; }
+                } else if (changedSlider === 'bio') {
+                    let rest = e + x;
+                    if (rest === 0) { e = 50; x = 50; }
+                    else { e = e * (100 - b) / rest; x = x * (100 - b) / rest; }
+                } else {
+                    let rest = e + b;
+                    if (rest === 0) { e = 50; b = 50; }
+                    else { e = e * (100 - x) / rest; b = b * (100 - x) / rest; }
+                }
+                eltSlider.value = Math.min(100, Math.max(0, e));
+                bioSlider.value = Math.min(100, Math.max(0, b));
+                existSlider.value = Math.min(100, Math.max(0, x));
+            }
+            currentElt = parseFloat(eltSlider.value) / 100;
+            currentBio = parseFloat(bioSlider.value) / 100;
+            currentExist = parseFloat(existSlider.value) / 100;
+            updateSlidersAndDisplay();
+        }
+        
+        function drawPie() {
+            const w = canvas.width = 160;
+            const h = canvas.height = 160;
+            ctx.clearRect(0, 0, w, h);
+            let start = -Math.PI / 2;
+            const slices = [currentElt, currentBio, currentExist];
+            const colors = ["#1A7FAA", "#3D9FD1", "#00B4D8"];
+            const names = ["ELT Research", "3D Bio-Printing", "Existing Medicine"];
+            for (let i = 0; i < 3; i++) {
+                const angle = slices[i] * 2 * Math.PI;
+                const end = start + angle;
+                ctx.beginPath();
+                ctx.fillStyle = colors[i];
+                ctx.moveTo(w/2, h/2);
+                ctx.arc(w/2, h/2, w/2 - 4, start, end);
+                ctx.fill();
+                start = end;
+            }
+            let legendHtml = '';
+            for (let i = 0; i < 3; i++) {
+                legendHtml += `<span style="color:${colors[i]}">●</span> ${names[i]} ${(slices[i]*100).toFixed(0)}% `;
+            }
+            document.getElementById('legendDiv').innerHTML = legendHtml;
+        }
+        
+        function updateImpact() {
+            const e = currentElt, b = currentBio, x = currentExist;
+            const eltMsg = e >= 0.6 ? "🏆 Breakthrough: potential to slow cellular aging dramatically." : (e >= 0.3 ? "📚 Steady progress on epigenetic clocks & repair." : "🔬 Minimal exploration, slow advancement.");
+            const bioMsg = b >= 0.6 ? "🖨️ Revolutionary: 3D printed organs & living tissue possible." : (b >= 0.3 ? "🧫 Improved scaffolds for drug testing & healing." : "🔧 Limited printing, organ transplants remain distant.");
+            const medMsg = x >= 0.6 ? "💊 Robust antibiotics & expanded ER capacity." : (x >= 0.3 ? "🏥 Maintains current treatments & infection control." : "⚠️ Fragile system, vulnerable to pandemics.");
+            impactDiv.innerHTML = `
+                <div class="impact-item"><div class="micro-bar"><div class="micro-fill" style="width:${e*100}%"></div></div><strong>🧬 ELT Research:</strong> ${eltMsg}</div>
+                <div class="impact-item"><div class="micro-bar"><div class="micro-fill" style="width:${b*100}%"></div></div><strong>🖨️ 3D Bio-Printing:</strong> ${bioMsg}</div>
+                <div class="impact-item"><div class="micro-bar"><div class="micro-fill" style="width:${x*100}%"></div></div><strong>💊 Existing Medicine:</strong> ${medMsg}</div>
+            `;
+        }
+        
+        function countWords() {
+            let text = justificationTA.value.trim();
+            let words = text === "" ? 0 : text.split(/\s+/).length;
+            if (words > 100) {
+                let truncated = text.split(/\s+/).slice(0, 100).join(" ");
+                justificationTA.value = truncated;
+                words = 100;
+            }
+            wordCountSpan.innerText = words;
+        }
+        
+        // Lock/Unlock UI
+        function setLockedState(locked) {
+            isLocked = locked;
+            const sliders = [eltSlider, bioSlider, existSlider];
+            sliders.forEach(s => s.disabled = locked);
+            justificationTA.disabled = locked;
+            voiceBtn.disabled = locked;
+            
+            if (locked) {
+                lockBtn.style.display = 'none';
+                unlockBtn.style.display = 'inline-block';
+                lockStatusSpan.innerHTML = "🔒 LOCKED · Vote submitted to host";
+                lockStatusSpan.className = "lock-badge locked-badge";
+                voiceStatusSpan.innerText = "Vote locked";
+            } else {
+                lockBtn.style.display = 'inline-block';
+                unlockBtn.style.display = 'none';
+                lockStatusSpan.innerHTML = "⚡ Not locked · Ready to vote";
+                lockStatusSpan.className = "lock-badge unlocked-badge";
+                voiceStatusSpan.innerText = "⚡ ready";
+            }
+        }
+        
+        // Save current vote to active session (lock)
+        function lockVote() {
+            if (isLocked) {
+                voiceStatusSpan.innerText = "Already locked! Unlock to change.";
+                return;
+            }
+            if (!activeSessionId) {
+                voiceStatusSpan.innerText = "No active session. Create new session.";
+                return;
+            }
+            const session = sessions.find(s => s.sessionId === activeSessionId);
+            if (!session) {
+                voiceStatusSpan.innerText = "Session error.";
+                return;
+            }
+            
+            const justification = justificationTA.value.trim() || "(No reasoning provided)";
+            // Remove existing vote from this participant in this session (replace)
+            const existingIndex = session.votes.findIndex(v => v.participantId === participantId);
+            const newVote = {
+                participantId: participantId,
+                elt: currentElt,
+                bio: currentBio,
+                exist: currentExist,
+                justification: justification,
+                timestamp: Date.now(),
+                lockedAt: new Date().toLocaleString()
+            };
+            if (existingIndex !== -1) {
+                session.votes[existingIndex] = newVote;
+            } else {
+                session.votes.push(newVote);
+            }
+            saveToLocalStorage();
+            setLockedState(true);
+            renderHostView();
+            voiceStatusSpan.innerText = "✅ Vote locked! Host can view.";
+            setTimeout(() => { if (voiceStatusSpan.innerText.includes("✅")) voiceStatusSpan.innerText = "⚡ ready"; }, 1500);
+        }
+        
+        function unlockVote() {
+            if (!isLocked) return;
+            if (!activeSessionId) return;
+            const session = sessions.find(s => s.sessionId === activeSessionId);
+            if (session) {
+                session.votes = session.votes.filter(v => v.participantId !== participantId);
+                saveToLocalStorage();
+            }
+            setLockedState(false);
+            renderHostView();
+            voiceStatusSpan.innerText = "Vote unlocked, you can adjust sliders again.";
+            setTimeout(() => { if (voiceStatusSpan.innerText.includes("unlocked")) voiceStatusSpan.innerText = "⚡ ready"; }, 1000);
+        }
+        
+        // Host functions
+        function createNewSession() {
+            const newId = 'sess_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+            const newName = `Session ${sessions.length + 1} · ${new Date().toLocaleTimeString()}`;
+            sessions.push({
+                sessionId: newId,
+                sessionName: newName,
+                createdAt: Date.now(),
+                votes: []
+            });
+            activeSessionId = newId;
+            saveToLocalStorage();
+            // Reset participant lock status for new session
+            if (isLocked) {
+                isLocked = false;
+                setLockedState(false);
+            }
+            // Reset sliders to defaults
+            currentElt = 0.33; currentBio = 0.33; currentExist = 0.34;
+            eltSlider.value = 33; bioSlider.value = 33; existSlider.value = 34;
+            updateSlidersAndDisplay();
+            justificationTA.value = "";
+            countWords();
+            renderHostView();
+            voiceStatusSpan.innerText = `New session created: ${newName}`;
+        }
+        
+        function clearAllVotes() {
+            if (!activeSessionId) return;
+            const session = sessions.find(s => s.sessionId === activeSessionId);
+            if (session && confirm(`⚠️ Delete ALL ${session.votes.length} locked votes from "${session.sessionName}"?`)) {
+                session.votes = [];
+                saveToLocalStorage();
+                // If current participant had a vote in this session, unlock them
+                if (isLocked) {
+                    isLocked = false;
+                    setLockedState(false);
+                }
+                renderHostView();
+                voiceStatusSpan.innerText = "All votes cleared from session.";
+            }
+        }
+        
+        function renderHostView() {
+            const session = sessions.find(s => s.sessionId === activeSessionId);
+            if (!session) return;
+            sessionNameSpan.innerText = session.sessionName;
+            voteCountSpan.innerText = session.votes.length;
+            
+            // Calculate averages
+            let sumElt = 0, sumBio = 0, sumExist = 0;
+            session.votes.forEach(v => {
                 sumElt += v.elt;
                 sumBio += v.bio;
                 sumExist += v.exist;
             });
-            let avgEltVal = totalLocked ? sumElt/totalLocked : 0;
-            let avgBioVal = totalLocked ? sumBio/totalLocked : 0;
-            let avgExistVal = totalLocked ? sumExist/totalLocked : 0;
-            avgElt.innerText = `$${Math.round(avgEltVal*TOTAL).toLocaleString()}`;
-            avgBio.innerText = `$${Math.round(avgBioVal*TOTAL).toLocaleString()}`;
-            avgExist.innerText = `$${Math.round(avgExistVal*TOTAL).toLocaleString()}`;
-            avgEltPct.innerText = `${(avgEltVal*100).toFixed(1)}%`;
-            avgBioPct.innerText = `${(avgBioVal*100).toFixed(1)}%`;
-            avgExistPct.innerText = `${(avgExistVal*100).toFixed(1)}%`;
-        } else {
-            sessionCountSpan.innerText = "0";
+            const count = session.votes.length;
+            const avgE = count ? sumElt / count : 0;
+            const avgB = count ? sumBio / count : 0;
+            const avgX = count ? sumExist / count : 0;
+            
+            avgEltSpan.innerText = `$${Math.round(avgE * TOTAL_BUDGET).toLocaleString()}`;
+            avgBioSpan.innerText = `$${Math.round(avgB * TOTAL_BUDGET).toLocaleString()}`;
+            avgExistSpan.innerText = `$${Math.round(avgX * TOTAL_BUDGET).toLocaleString()}`;
+            avgEltPctSpan.innerText = `${(avgE * 100).toFixed(1)}%`;
+            avgBioPctSpan.innerText = `${(avgB * 100).toFixed(1)}%`;
+            avgExistPctSpan.innerText = `${(avgX * 100).toFixed(1)}%`;
+            
+            // Render list of votes
+            if (session.votes.length === 0) {
+                votesListDiv.innerHTML = '<div style="text-align:center; padding:12px; color:#7E8FAA;">📭 No locked votes yet. Participants will appear here after locking.</div>';
+                return;
+            }
+            let html = '';
+            session.votes.forEach((vote, idx) => {
+                html += `
+                    <div class="session-item">
+                        <div><strong>👤 Participant ${vote.participantId.slice(-6)}</strong> · locked at ${vote.lockedAt || new Date(vote.timestamp).toLocaleTimeString()}</div>
+                        <div style="font-size:0.75rem; margin:4px 0;">🧬 ${(vote.elt*100).toFixed(0)}% · 🖨️ ${(vote.bio*100).toFixed(0)}% · 💊 ${(vote.exist*100).toFixed(0)}%</div>
+                        <div class="vote-detail">💬 "${vote.justification.substring(0, 100)}${vote.justification.length>100?'…':''}"</div>
+                    </div>
+                `;
+            });
+            votesListDiv.innerHTML = html;
         }
         
-        // Build sessions list with all locked votes for host
-        let html = `<div style="margin-bottom:6px;"><strong>📌 Available Sessions (click to view):</strong></div>`;
-        sessions.forEach(sess => {
-            const isActive = (sess.id === activeSessionId);
-            html += `<div class="session-item" style="background:${isActive ? '#162436' : 'transparent'}; border-left: ${isActive ? '3px solid #2AD4FF' : 'none'}">
-                        <div class="session-details">
-                            <strong>${sess.name}</strong> ${isActive ? '✓ ACTIVE' : ''}<br>
-                            <span style="font-size:0.65rem;">🔒 ${sess.votes.length} locked vote(s)</span>
-                        </div>
-                        <div><button class="switch-session-btn session-btn" data-id="${sess.id}">View Session</button></div>
-                    </div>`;
-            // Show locked votes details for host in active session
-            if(isActive && sess.votes.length > 0){
-                html += `<div style="background:#0c1425; border-radius:12px; padding:6px 8px; margin:2px 0 8px 12px; font-size:0.7rem;">
-                            <div style="color:#B0E0FF;">📋 Locked Decisions (${sess.votes.length}):</div>`;
-                sess.votes.forEach((vote, idx) => {
-                    html += `<div style="border-top:1px solid #2a3a55; padding:6px 0;">
-                                <div><strong>Participant ${vote.participantId.slice(-6)}</strong> · locked ${new Date(vote.timestamp).toLocaleTimeString()}</div>
-                                <div>🧬 ELT ${(vote.elt*100).toFixed(0)}% · 🖨️ Bio ${(vote.bio*100).toFixed(0)}% · 💊 Med ${(vote.exist*100).toFixed(0)}%</div>
-                                <div style="font-style:italic; color:#9bb5d4;">💬 "${vote.justification.substring(0, 80)}${vote.justification.length>80?'…':''}"</div>
-                            </div>`;
-                });
-                html += `</div>`;
+        // Voice input
+        function setupVoice() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                voiceBtn.disabled = true;
+                voiceStatusSpan.innerText = "Voice not supported";
+                return;
             }
-        });
-        sessionsDiv.innerHTML = html;
-        // add event listeners to switch session buttons
-        document.querySelectorAll('.switch-session-btn').forEach(btn=>{
-            btn.addEventListener('click', (e)=>{
-                const sid = btn.getAttribute('data-id');
-                setActiveSession(sid);
-            });
-        });
-    }
-    
-    // Export current session data as JSON
-    function exportSessionData(){
-        if(!activeSessionId) return;
-        const session = sessions.find(s=>s.id===activeSessionId);
-        if(!session) return;
-        const exportObj = {
-            sessionName: session.name,
-            createdAt: new Date(session.createdAt).toISOString(),
-            totalLockedVotes: session.votes.length,
-            votes: session.votes.map(v=>({
-                participantId: v.participantId,
-                allocation: { ELT_Research: v.elt, BioPrinting: v.bio, ExistingMedicine: v.exist },
-                justification: v.justification,
-                timestamp: new Date(v.timestamp).toISOString()
-            })),
-            averageAllocation: {
-                ELT_Research: session.votes.length ? session.votes.reduce((a,b)=>a+b.elt,0)/session.votes.length : 0,
-                BioPrinting: session.votes.length ? session.votes.reduce((a,b)=>a+b.bio,0)/session.votes.length : 0,
-                ExistingMedicine: session.votes.length ? session.votes.reduce((a,b)=>a+b.exist,0)/session.votes.length : 0
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.lang = 'en-US';
+            voiceBtn.onclick = () => {
+                if (isLocked) {
+                    voiceStatusSpan.innerText = "Unlock to use voice";
+                    return;
+                }
+                recognition.start();
+                voiceStatusSpan.innerText = "🎙️ Listening...";
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    justificationTA.value = justificationTA.value ? justificationTA.value + " " + transcript : transcript;
+                    countWords();
+                    voiceStatusSpan.innerText = "✅ Added";
+                    setTimeout(() => { if (voiceStatusSpan.innerText === "✅ Added") voiceStatusSpan.innerText = "⚡ ready"; }, 1000);
+                };
+                recognition.onerror = () => {
+                    voiceStatusSpan.innerText = "Try again";
+                    setTimeout(() => voiceStatusSpan.innerText = "⚡ ready", 1000);
+                };
+            };
+        }
+        
+        // Event listeners
+        eltSlider.addEventListener('input', () => normalizeSliders('elt'));
+        bioSlider.addEventListener('input', () => normalizeSliders('bio'));
+        existSlider.addEventListener('input', () => normalizeSliders('exist'));
+        justificationTA.addEventListener('input', countWords);
+        lockBtn.addEventListener('click', lockVote);
+        unlockBtn.addEventListener('click', unlockVote);
+        newSessionBtn.addEventListener('click', createNewSession);
+        clearSessionBtn.addEventListener('click', clearAllVotes);
+        
+        // Initialize
+        loadFromLocalStorage();
+        // Check if current participant already locked in active session
+        const activeSesh = sessions.find(s => s.sessionId === activeSessionId);
+        if (activeSesh) {
+            const existingVote = activeSesh.votes.find(v => v.participantId === participantId);
+            if (existingVote) {
+                currentElt = existingVote.elt;
+                currentBio = existingVote.bio;
+                currentExist = existingVote.exist;
+                justificationTA.value = existingVote.justification;
+                isLocked = true;
+                updateSlidersAndDisplay();
+                setLockedState(true);
+                countWords();
+            } else {
+                setLockedState(false);
+                updateSlidersAndDisplay();
             }
-        };
-        const dataStr = JSON.stringify(exportObj, null, 2);
-        const blob = new Blob([dataStr], {type: "application/json"});
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `bio_session_${session.name.replace(/[^a-z0-9]/gi,'_')}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        voiceStatus.innerText = "Exported vote data!";
-        setTimeout(()=>{ if(voiceStatus.innerText.includes("Exported")) voiceStatus.innerText = "⚡ ready"; }, 1000);
-    }
-    
-    // Budget sliders & visuals
-    function updateFromSliders(){
-        let e = parseFloat(eltSlide.value)/100, b = parseFloat(bioSlide.value)/100, x = parseFloat(existSlide.value)/100;
-        let s = e+b+x;
-        if(Math.abs(s-1)>0.01){ let norm=1/s; e*=norm; b*=norm; x*=norm; eltSlide.value=Math.round(e*100); bioSlide.value=Math.round(b*100); existSlide.value=Math.round(x*100); }
-        currentElt=e; currentBio=b; currentExist=x;
-        eltDollar.innerText = `$${Math.round(e*TOTAL).toLocaleString()}`;
-        bioDollar.innerText = `$${Math.round(b*TOTAL).toLocaleString()}`;
-        existDollar.innerText = `$${Math.round(x*TOTAL).toLocaleString()}`;
-        eltPct.innerText = `${(e*100).toFixed(1)}%`;
-        bioPct.innerText = `${(b*100).toFixed(1)}%`;
-        existPct.innerText = `${(x*100).toFixed(1)}%`;
-        drawPie(e,b,x);
-        updateImpact(e,b,x);
-    }
-    function handleSlide(changed){
-        let e=parseFloat(eltSlide.value), b=parseFloat(bioSlide.value), x=parseFloat(existSlide.value);
-        if(changed==='elt'){ let rest=b+x; if(rest===0){ b=50; x=50; }else{ let f=(100-e)/rest; b*=f; x*=f; } bioSlide.value=Math.min(100,Math.max(0,b)); existSlide.value=Math.min(100,Math.max(0,x)); }
-        else if(changed==='bio'){ let rest=e+x; if(rest===0){ e=50; x=50; }else{ let f=(100-b)/rest; e*=f; x*=f; } eltSlide.value=Math.min(100,Math.max(0,e)); existSlide.value=Math.min(100,Math.max(0,x)); }
-        else{ let rest=e+b; if(rest===0){ e=50; b=50; }else{ let f=(100-x)/rest; e*=f; b*=f; } eltSlide.value=Math.min(100,Math.max(0,e)); bioSlide.value=Math.min(100,Math.max(0,b)); }
-        updateFromSliders();
-    }
-    function drawPie(e,b,x){
-        let w=canvas.width=160, h=canvas.height=160;
-        ctx.clearRect(0,0,w,h);
-        let start=-Math.PI/2;
-        let slices=[e,b,x], colors=["#1A7FAA","#3D9FD1","#00B4D8"], names=["ELT Research","3D Bio-Printing","Existing Medicine"];
-        for(let i=0;i<3;i++){ let angle=slices[i]*2*Math.PI, end=start+angle; ctx.beginPath(); ctx.fillStyle=colors[i]; ctx.moveTo(w/2,h/2); ctx.arc(w/2,h/2,w/2-4,start,end); ctx.fill(); start=end; }
-        let leg='';
-        for(let i=0;i<3;i++) leg+=`<span style="color:${colors[i]}">●</span> ${names[i]} ${(slices[i]*100).toFixed(0)}% `;
-        document.getElementById('legendDiv').innerHTML=leg;
-    }
-    function updateImpact(e,b,x){
-        let eltMsg = e>=0.6 ? "🏆 Major breakthrough: slow aging at cellular level." : (e>=0.3 ? "📚 Solid progress in longevity science." : "🔬 Limited exploration.");
-        let bioMsg = b>=0.6 ? "🖨️ Transformative: functional 3D printed organs." : (b>=0.3 ? "🧫 Improved tissue scaffolds." : "🔧 Minimal printing experiments.");
-        let medMsg = x>=0.6 ? "💊 Robust antibiotics & ER expansion." : (x>=0.3 ? "🏥 Maintain existing drug supply." : "⚠️ Fragile status, vulnerable.");
-        impactDiv.innerHTML = `<div class="impact-item"><div class="micro-bar
+        } else {
+            updateSlidersAndDisplay();
+            setLockedState
